@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MS4SF Submission Test</title>
+  <script src="https://accounts.google.com/gsi/client"
+          async defer></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    input, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+    }
+    button {
+      padding: 12px 18px;
+      margin: 15px 8px 0 0;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>MS4SF Research Symposium</h1>
+  <h2>Submission Test</h2>
+
+  <p>Sign in with Google to test saving and retrieving
+     fictional abstract submissions.</p>
+
+  <div id="g_id_onload"
+       data-client_id="507242039066-7r060960altvbf30sclr2lv9ds164se1.apps.googleusercontent.com"
+       data-callback="handleCredentialResponse"
+       data-auto_prompt="false">
+  </div>
+
+  <div class="g_id_signin"
+       data-type="standard"
+       data-size="large">
+  </div>
+
+  <p id="status">Please sign in to continue.</p>
+
+  <hr>
+
+  <label for="title">Project title</label>
+  <input id="title" maxlength="200"
+         value="Test Abstract - Climate and Health">
+
+  <label for="abstract">Abstract</label>
+  <textarea id="abstract" rows="5"
+            maxlength="2000">This is a fictional abstract
+created to test the MS4SF submission system.</textarea>
+
+  <div>
+    <button id="saveBtn" onclick="submitAction('save')" disabled>
+      Save test submission
+    </button>
+
+    <button id="listBtn" onclick="submitAction('list')" disabled>
+      View my submissions
+    </button>
+  </div>
+
+  <script>
+    const BACKEND_URL =
+      "https://script.google.com/macros/s/AKfycbzc5K8tF6wexDgvzBZMWDWvMNgCk6wEvLJell4XecfVHOD530MEzOJVGuKL47WMd1hyDQ/exec";
+
+    let credential = null;
+    let credentialExpiresAt = 0;
+
+    function handleCredentialResponse(response) {
+      credential = response.credential;
+
+      // A short client-side validity window for this test.
+      // The backend independently checks the real expiry.
+      credentialExpiresAt = Date.now() + 4 * 60 * 1000;
+
+      document.getElementById("status").textContent =
+        "Google sign-in completed. You can now test a request.";
+
+      document.getElementById("saveBtn").disabled = false;
+      document.getElementById("listBtn").disabled = false;
+    }
+
+    function submitAction(action) {
+      if (!credential || Date.now() >= credentialExpiresAt) {
+        alert("Please refresh and sign in again.");
+        return;
+      }
+
+      const title = document.getElementById("title").value;
+      const abstract = document.getElementById("abstract").value;
+
+      if (action === "save" && (!title.trim() || !abstract.trim())) {
+        alert("Please enter a title and abstract.");
+        return;
+      }
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = BACKEND_URL;
+      form.target = "_self";
+      form.style.display = "none";
+
+      const fields = {
+        credential,
+        action,
+        title,
+        abstract
+      };
+
+      for (const [name, value] of Object.entries(fields)) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      }
+
+      document.body.appendChild(form);
+      form.submit();
+    }
+  </script>
+</body>
+</html>

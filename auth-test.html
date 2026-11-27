@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MS4SF Google Sign-In Test</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <h1>MS4SF Research Symposium</h1>
+  <p>Test your Google account authentication.</p>
+
+  <div id="g_id_onload"
+       data-client_id="507242039066-7r060960altvbf30sclr2lv9ds164se1.apps.googleusercontent.com"
+       data-callback="handleCredentialResponse"
+       data-auto_prompt="false">
+  </div>
+
+  <div class="g_id_signin"
+       data-type="standard"
+       data-theme="outline"
+       data-size="large">
+  </div>
+
+  <p id="status"></p>
+
+  <script>
+    const BACKEND_URL =
+      "https://script.google.com/macros/s/AKfycbzc5K8tF6wexDgvzBZMWDWvMNgCk6wEvLJell4XecfVHOD530MEzOJVGuKL47WMd1hyDQ/exec";
+
+    function handleCredentialResponse(response) {
+      document.getElementById("status").textContent =
+        "Sending identity token for verification...";
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = BACKEND_URL;
+      form.target = "_self";
+      form.style.display = "none";
+
+      const field = document.createElement("input");
+      field.type = "hidden";
+      field.name = "credential";
+      field.value = response.credential;
+
+      form.appendChild(field);
+      document.body.appendChild(form);
+      form.submit();
+    }
+  </script>
+</body>
+</html>

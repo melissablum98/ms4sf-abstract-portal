@@ -1,4 +1,66 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MS4SF Stage 1 Sign-In</title><script src="https://accounts.google.com/gsi/client" async defer></script><style>body{font:16px Arial,sans-serif;max-width:600px;margin:70px auto;padding:20px;line-height:1.6}</style></head><body><h1>MS4SF 2027 Research Symposium</h1><p>Development sign-in page. Please use fictional abstracts only.</p><div id="g_id_onload" data-client_id="507242039066-7r060960altvbf30sclr2lv9ds164se1.apps.googleusercontent.com" data-callback="onCredential" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-size="large"></div><p id="status"></p><script>
-const BACKEND_URL='https://script.google.com/macros/s/AKfycby4YWd1TwEHiw4aEn_1FvwGgMv90xJGIbP9fs_gOGe8TTQeSnILhRNjfjZjdLpaF4D42A/exec';
-function onCredential(response){document.getElementById('status').textContent='Signing in...';const f=document.createElement('form');f.method='POST';f.action=BACKEND_URL;f.target='_self';const i=document.createElement('input');i.type='hidden';i.name='credential';i.value=response.credential;f.append(i);document.body.append(f);f.submit()}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MS4SF 2027 Climate Health Equity Day | Research Symposium Abstract Portal</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #17372d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f8f5; line-height: 1.55; }
+    main { max-width: 740px; margin: 50px auto; padding: 36px; background: white; border: 1px solid #d6e4dc; border-radius: 16px; }
+    .eyebrow { font-size: .78rem; font-weight: bold; letter-spacing: .08em; color: #47705e; }
+    h1 { font-size: clamp(1.65rem,4vw,2.4rem); line-height: 1.15; margin: 14px 0 8px; }
+    h2 { font-size: 1.15rem; font-weight: 500; margin: 0 0 24px; color: #466657; }
+    .detail { background: #eef6f0; border-radius: 9px; padding: 14px 18px; margin: 20px 0; }
+    .signin { padding: 18px 0; }
+    a { color: #146646; }
+    footer { border-top: 1px solid #e1e9e3; margin-top: 24px; padding-top: 16px; font-size: .95rem; }
+    #status { min-height: 24px; color: #405e4d; }
+    @media(max-width:600px) { main { margin: 12px; padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">MEDICAL STUDENTS FOR A SUSTAINABLE FUTURE</div>
+  <h1>2027 Climate Health Equity Day</h1>
+  <h2>Research Symposium Abstract Submission Portal</h2>
+  <p>Medical Students for a Sustainable Future (MS4SF) invites students and trainees to share research, quality improvement, education, advocacy, and creative projects related to climate change, health, and equity.</p>
+  <p>Submit an abstract, save a draft, and return to view your submission or complete requested revisions using your Google account.</p>
+  <div class="detail">
+    <strong>Conference:</strong> April 17, 2027<br>
+    <strong>Abstract deadline:</strong> January 31, 2027, 11:59 PM Eastern<br>
+    <strong>Presentation availability:</strong> In person, virtual live, or virtual asynchronous
+  </div>
+  <section class="signin" aria-label="Sign in">
+    <h2>Sign in to submit or manage an abstract</h2>
+    <div id="g_id_onload" data-client_id="507242039066-7r060960altvbf30sclr2lv9ds164se1.apps.googleusercontent.com" data-callback="onCredential" data-auto_prompt="false"></div>
+    <div class="g_id_signin" data-type="standard" data-size="large"></div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p><small>A Google account is required to use the portal.</small></p>
+  </section>
+  <footer>
+    <p>Conference information: <a href="https://ms4sf.org/" target="_blank" rel="noopener noreferrer">ms4sf.org</a></p>
+    <p>Questions or problems submitting? Email <a href="mailto:research@ms4sf.org">research@ms4sf.org</a>.</p>
+  </footer>
+</main>
+<script>
+  const BACKEND_URL = 'https://script.google.com/macros/s/AKfycby4YWd1TwEHiw4aEn_1FvwGgMv90xJGIbP9fs_gOGe8TTQeSnILhRNjfjZjdLpaF4D42A/exec';
+  function onCredential(response) {
+    document.getElementById('status').textContent = 'Signing in…';
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = BACKEND_URL;
+    form.target = '_self';
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = 'credential';
+    field.value = response.credential;
+    form.appendChild(field);
+    document.body.appendChild(form);
+    form.submit();
+  }
+</script>
+</body>
+</html>
